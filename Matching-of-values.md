@@ -1,6 +1,5 @@
 ## `Always` match
 ```csharp
-// Match when value <= -1 or value == 2 or (value => 4 and value < 7) or value > 10
 static IEnumerable<short> EnumerateShort()
 {
     for (var value = short.MinValue; value < short.MaxValue; value++)
@@ -19,6 +18,30 @@ Console.WriteLine($"Match all short values with '{nameof(Match.Always)}' match: 
 /* Output:
 
 Match all short values with 'Always' match: True
+
+*/
+```
+
+## `Never` match
+```csharp
+static IEnumerable<short> EnumerateShort()
+{
+    for (var value = short.MinValue; value < short.MaxValue; value++)
+    {
+        yield return value;
+    }
+}
+
+var match = Match.Never<short>();
+
+// Match all short values, result must be false because any match must not be true
+var result = EnumerateShort().Any(value => match.Matches(value));
+
+Console.WriteLine($"Match all short values with '{nameof(Match.Never)}' match: {result}");
+
+/* Output:
+
+Match all short values with 'Never' match: False
 
 */
 ```
