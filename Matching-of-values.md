@@ -1,4 +1,3 @@
-# Matching of values
 ## `Always` match
 ```csharp
 // Match when value <= -1 or value == 2 or (value => 4 and value < 7) or value > 10
